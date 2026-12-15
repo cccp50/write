@@ -1,0 +1,625 @@
+<!doctype html>
+<html lang="ru" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Пиши — рабочая тетрадь для исследователей, мыслителей, писателей и эстетов</title>
+<meta name="description" content="«Пиши» — рабочая тетрадь для исследователей, мыслителей, писателей и эстетов. Работа с текстом. Зашифрован. Локализован. Типографичен. Живое демо прямо в браузере.">
+<meta name="theme-color" content="#121110">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Пиши — рабочая тетрадь для исследователей, мыслителей, писателей и эстетов">
+<meta property="og:description" content="Работа с текстом. Зашифрован. Локализован. Типографичен. Попробуйте демо в браузере.">
+<meta property="og:image" content="assets/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="stylesheet" href="assets/fonts.css">
+<link rel="stylesheet" href="assets/site.css">
+<script>
+document.documentElement.classList.remove('no-js');
+try{var t=localStorage.getItem('write.site.theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}
+</script>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <linearGradient id="ring-grad" x1="0" y1="0" x2="1" y2="1"><stop offset="0"/><stop offset="1"/></linearGradient>
+</defs></svg>
+<header id="ribbon" role="banner">
+  <a class="brand" href="#top" aria-label="Пиши — в начало">
+    <svg viewBox="-0.5 -0.5 9 9" aria-hidden="true"><path d="M4,7L4,3C1,3,1,0,4,0L7,0L7,7M6,7L6,1L5,1L5,7"/></svg><span>Пиши</span>
+  </a>
+  <i class="sep"></i>
+  <nav class="nav-links" aria-label="Разделы">
+    <a href="#secret">Тайна</a><a href="#type">Набор</a><a href="#sheets">Листы</a><a href="#marks">Пометки</a><a href="#quiet">Тишина</a><a href="#library">Библиотека</a><a href="#portable">Автономность</a><a href="#live">Демо</a>
+  </nav>
+  <i class="grow"></i>
+  <div class="ring" id="ring" title="" aria-label="Прогресс страницы. Двойной щелчок — в начало">
+    <svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="7.5" class="ring__track"/><circle cx="10" cy="10" r="7.5" class="ring__bar" id="ring-bar"/></svg>
+  </div>
+  <button class="tg hide-s" id="theme-btn" aria-pressed="false" style="height:44px;padding:0 11px">Светлая тема</button>
+  <div class="clock" id="clock" aria-hidden="true"><span class="d" id="clock-d"></span><span class="t" id="clock-t"></span></div>
+  <i class="sep"></i>
+  <a class="cta" href="#get">Скачать</a>
+</header>
+
+<main>
+<section id="top">
+  <div class="lbl hero-eyebrow">Приложение для Windows · демо прямо в браузере</div>
+  <h1 class="hero-title">Пиши<span class="dot">.</span><i class="hand" aria-hidden="true"></i></h1>
+  <p class="hero-sub">Рабочая тетрадь для исследователей, мыслителей, писателей и эстетов. <em>Работа с текстом.</em> Зашифрован. Локализован. Типографичен.</p>
+  <div class="hero-cta">
+    <a class="btn btn--solid" href="demo/?auto" data-demo>Открыть демо</a>
+    <a class="btn" href="#get" data-release>Скачать для Windows</a>
+  </div>
+  <div class="hero-stage">
+    <div class="paper" aria-hidden="true">
+      <div class="pm" id="hero-pm"></div>
+    </div>
+  </div>
+  <div class="scroll-cue lbl" aria-hidden="true">Листайте<i></i></div>
+</section>
+<section id="manifest" aria-label="Манифест">
+  <div class="stick">
+    <p class="manifest-t" id="manifest-t">Большинство редакторов хотят быть всем. Это приложение — минимальное рабочее место. Положите ваши мысли на цифровую бумагу.</p>
+  </div>
+</section>
+<section class="scene" id="secret">
+  <div class="wrap scene-grid">
+    <div class="scene-head sticky-col" data-r>
+      <div class="lbl kick"><b>01</b> Тайна</div>
+      <h2>Пароль — ваш. <span class="u-red">Ключа</span> нет ни у кого.</h2>
+      <p class="lede">Пароль превращается в ключ AES-GCM через <strong>600 000 итераций PBKDF2</strong>. Ни пароль, ни ключ нигде не сохраняются. Каждая запись архива — отдельный зашифрованный файл рядом с программой.</p>
+      <ul class="facts">
+        <li><svg viewBox="0 0 8 8"><path id="g-lock"/></svg><span><b>Ничего не уходит в сеть.</b> Сеть в оболочке закрыта: файлы, шрифты и словарь — всё локально.</span></li>
+        <li><svg viewBox="0 0 8 8"><path id="g-key"/></svg><span><b>Забыли пароль — восстановить нельзя.</b> Об этом приложение честно предупреждает на входе.</span></li>
+        <li><svg viewBox="0 0 8 8"><path id="g-db"/></svg><span><b>Заголовок и тело отдельно.</b> Список архива расшифровывает только заголовки — открывается мгновенно.</span></li>
+      </ul>
+    </div>
+    <div data-r style="--d:120ms">
+      <div class="vault glass" id="vault">
+        <div>
+          <span class="lbl">Попробуйте по-настоящему · шифрование выполняется в вашем браузере</span>
+        </div>
+        <div class="vault-pass">
+          <input id="v-pass" type="password" placeholder="Придумайте пароль" autocomplete="off" spellcheck="false" aria-label="Пароль">
+        </div>
+        <div>
+          <span class="lbl">Текст</span>
+          <textarea id="v-text" spellcheck="false" aria-label="Текст для шифрования">Шифровка. Эшелон с оборудованием прибыл на Урал. Цех начнёт выпуск к весне. Хранить до приказа.</textarea>
+        </div>
+        <div class="vault-row">
+          <button class="btn btn--solid btn--sm" id="v-seal">Запечатать</button>
+          <button class="btn btn--sm" id="v-open" disabled>Открыть</button>
+          <button class="btn btn--sm" id="v-wrong" disabled>Открыть чужим паролем</button>
+        </div>
+        <div class="loadline" id="v-load"><i></i></div>
+        <div class="vault-file" id="v-file" data-state="empty">
+          <header><span id="v-name">так выглядит запись на диске</span><span class="lbl">*.body.a</span></header>
+          <pre id="v-hex">Здесь появится шифртекст вашей записи — байты, которые лежат в файле архива.</pre>
+        </div>
+        <div class="vault-note" id="v-note"></div>
+        <div class="vault-meter" id="v-meter" hidden></div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="scene" id="type">
+  <div class="wrap">
+    <div class="scene-head" data-r>
+      <div class="lbl kick"><b>02</b> Набор</div>
+      <h2>Типографика, которая работает <span class="u-mark">пока вы печатаете</span>.</h2>
+      <p class="lede">Ёлочки, тире, многоточие, неразрывные пробелы после коротких слов — на лету, без команд. Literata 18 пикселей, интерлиньяж 155&nbsp;%, строка около 64 знаков — длина измеряется по настоящему шрифту. Попробуйте ниже.</p>
+    </div>
+    <div class="deskbox" style="margin-top:clamp(40px,6vh,70px)" data-r>
+      <div class="paper type-paper" id="type-paper">
+        <div class="measure" id="measure">
+          <div class="gl" id="m-gl">≈ 64 знака</div><i class="guide l"></i><i class="guide r"></i>
+          <div class="pm" id="type-pm" contenteditable="plaintext-only" spellcheck="false" role="textbox" aria-label="Попробуйте набрать текст" aria-multiline="true"></div>
+        </div>
+      </div>
+      <div class="ctl">
+        <button class="chip" id="t-typo" aria-pressed="true">Типографика</button>
+        <button class="chip" id="t-nb" aria-pressed="false">Показать неразрывные</button>
+        <button class="chip" id="t-measure" aria-pressed="false">Мера строки</button>
+        <span class="row">Кегль <span class="step"><button id="t-fs-" aria-label="Меньше">−</button><output id="t-fs-o">18 px</output><button id="t-fs+" aria-label="Больше">+</button></span></span>
+        <span class="row">Интерлиньяж <input type="range" id="t-lh" min="120" max="160" step="5" value="155" aria-label="Интерлиньяж"></span>
+      </div>
+      <div class="try">
+        <button class="chip" data-type='Секретарь сказал: "работа -- прежде всего..." и пошёл в цех.'>«кавычки», тире, …</button>
+        <button class="chip" data-type="В красном уголке А. И. Петров читал вслух газету «Правда».">короткие слова и инициалы</button>
+        <button class="chip" id="t-reset">Очистить</button>
+      </div>
+      <p class="hint">Наберите <kbd>"</kbd> — получите «», <kbd>--</kbd> — тире, <kbd>...</kbd> — многоточие. Золотые точки в режиме «неразрывные» — места, где строка не оборвётся.</p>
+    </div>
+    <div class="specline" data-r>
+      <span>Literata · 460</span><span>строка ≈ 64 знака (до 70)</span><span>только целые слова, без переносов</span><span>тире и ёлочки при наборе</span><span>слепок текста каждые 10 минут</span>
+    </div>
+  </div>
+</section>
+<section id="sheets" aria-label="Два листа">
+  <div class="stage">
+    <div class="twin" id="twin">
+      <div class="paper sh sh-main" id="sh-main">
+        <span class="meta">Основной лист</span>
+        <div class="pm">
+          <h1>Доклад к Дню Победы</h1>
+          <p>Вечером, когда цех затихает, а за окном остаётся только свет фонаря, я наконец сажусь за стол. Лист белый. Вокруг ничего лишнего: ни панелей, ни подсказок. Завтра я выступаю перед рабочими, и каждое слово должно быть точным.</p>
+          <p>Главное — говорить просто и честно. Слова приходят сами, если помнить, для кого пишешь.</p>
+        </div>
+      </div>
+      <div class="paper sh sh-aux" id="sh-aux">
+        <span class="meta">Дополнительный лист</span>
+        <div class="pm">
+          <h1>Выписки</h1>
+          <p>«Кадры решают всё».</p>
+          <p>— И. В. Сталин, 4 мая 1935 года. Проверить по стенограмме.</p>
+          <p>Для третьего раздела: итоги пятилетки по нашему цеху.</p>
+          <p>Не забыть: сверить цифры со сводкой за квартал.</p>
+        </div>
+      </div>
+    </div>
+    <button class="btn-sheet" id="sheet-btn" aria-pressed="false" tabindex="-1">Лист</button>
+    <div class="cap" id="sheets-cap">
+      <div class="on" data-c="0"><h3>Один лист.</h3><p>Белый, по центру. Ничего лишнего.</p></div>
+      <div data-c="1"><h3>Нажмите «Лист».</h3><p>Основной сдвигается влево, второй выезжает справа — ровно по полэкрана, с узким зазором.</p></div>
+      <div data-c="2"><h3>Текст не перетекает.</h3><p>Колонка той же ширины, поля для долгого чтения. Слева — рукопись доклада, справа — выписки и черновик.</p></div>
+    </div>
+    <div class="progress-mini"><i id="sheets-bar"></i></div>
+  </div>
+</section>
+<section class="scene" id="marks">
+  <div class="wrap scene-grid rev">
+    <div data-r>
+      <div class="mini-rib" id="mini-rib" role="toolbar" aria-label="Мини-лента">
+        <button class="ltr ltr--b" data-m="b" title="Жирный">Ж</button>
+        <button class="ltr ltr--i" data-m="i" title="Курсив">К</button>
+        <button class="ltr ltr--m" data-m="mk" title="Маркер">М</button>
+        <i class="sep"></i>
+        <button class="ltr ltr--p" data-m="acc" title="Алая линия — F1">П</button>
+        <i class="sep"></i>
+        <button data-m="bm">Закладка</button>
+        <i class="spc"></i>
+        <span class="k">F1 · F2</span>
+      </div>
+      <div class="paper marks-paper" id="marks-paper">
+        <div class="pm" id="marks-pm"></div>
+      </div>
+      <p class="hint">Выделите слова мышью и нажмите <kbd>М</kbd> или <kbd>П</kbd> (или <kbd>F1</kbd>). <kbd>F2</kbd> — снять все линии. «Закладка» ставится на абзац с курсором; наведите на флажок — увидите, когда он поставлен.</p>
+    </div>
+    <div class="scene-head sticky-col" data-r style="--d:120ms">
+      <div class="lbl kick"><b>03</b> Пометки</div>
+      <h2>Алая линия — <span class="u-red">от руки</span>.</h2>
+      <p class="lede">Не подчёркивание, а настоящий штрих: каждый раз чуть иной, как карандашом по бумаге. Маркер ложится одним мазком. Закладка помнит минуту, когда вы её поставили, и ведёт к следующей.</p>
+      <ul class="facts">
+        <li><svg viewBox="0 0 8 8"><path id="g-featherpen"/></svg><span><b>Метки живут вместе с текстом</b> — в черновике и в архиве, и возвращаются при открытии.</span></li>
+        <li><svg viewBox="0 0 8 8"><path id="g-bookmark"/></svg><span><b>Закладки с временем.</b> Клик по флажку переносит к следующей закладке.</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+<section class="scene" id="quiet">
+  <div class="wrap">
+    <div class="scene-head center" data-r>
+      <div class="lbl kick"><b>04</b> Тишина</div>
+      <h2>Ошибки — <span class="u-mark">шёпотом</span>. Важное — <span class="u-red">прикрыто</span>.</h2>
+      <p class="lede">Орфография работает в локальном воркере и подсвечивает слова только в паузе — пока вы пишете, текст не кричит красным. А <strong>F10</strong> прячет весь текст под чёрные полосы: от чужого взгляда через плечо.</p>
+    </div>
+    <div class="pair">
+      <div data-r>
+        <div class="cap-t"><span class="h">Орфография</span><span class="lbl">пауза 700 мс</span></div>
+        <div class="paper" id="spell-paper"><div class="pm" id="spell-pm" contenteditable="plaintext-only" spellcheck="false" role="textbox" aria-label="Проверка орфографии"></div></div>
+        <div class="cap-b"><span>Напишите «здраствуйте», «ашибка», «малако» — и остановитесь. Правый клик по бледному слову.</span>
+          <span style="display:inline-flex;align-items:center;gap:10px" class="lbl">Ошибки <input type="range" id="sp-tone" min="0" max="100" step="5" value="60" aria-label="Насыщенность подсветки ошибок"></span></div>
+      </div>
+      <div data-r style="--d:120ms">
+        <div class="cap-t"><span class="h">Запереть</span><span class="lbl">F10</span></div>
+        <div class="paper" id="lock-paper"><div class="lockwrap"><div class="pm" id="lock-pm"><p>Код от сейфа — 4815. Чертежи нового цеха хранить под замком. Приказ подписан, но объявят его только в понедельник.</p><p>Совещание в четверг, в семь. Захватить сводки и чертежи.</p></div><div class="bars" id="lock-bars"></div></div></div>
+        <div class="cap-b">
+          <button class="btn btn--sm" id="lock-btn">Запереть · F10</button>
+          <button class="tg" id="stealth-btn" aria-pressed="false">Скрытно</button>
+          <span id="stealth-t" class="lbl"></span>
+          <span style="flex-basis:100%">«Скрытно» запирает лист само, когда вы отошли: в демо — через 6 секунд без движения.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="scene" id="library">
+  <div class="wrap">
+    <div class="scene-head" data-r>
+      <div class="lbl kick"><b>05</b> Библиотека</div>
+      <h2>Целая библиотека <span class="u-red">под рукой</span>.</h2>
+      <p class="lede">Положите в папку <code>USERDATA/LIBRARY</code> всё, что обычно приходится искать по вкладкам и полкам: энциклопедию, собрание сочинений идейных предшественников, свои старые статьи. Нажмите <strong>F3</strong> — панель ляжет поверх листа. Нашли, скопировали, вернулись к тексту. Внимание не уходило никуда.</p>
+    </div>
+
+    <div class="libwin" id="libwin" data-r>
+      <div class="lib-rib">
+        <span class="lbl">Основной лист</span>
+        <i class="grow"></i>
+        <span class="lib-keys"><span class="kbd">F3</span> библиотека</span>
+      </div>
+      <div class="lib-body">
+        <div class="paper lib-paper" id="lib-paper">
+          <div class="pm" id="lib-pm" contenteditable="plaintext-only" spellcheck="false" role="textbox" aria-label="Рабочий лист" aria-multiline="true"></div>
+        </div>
+        <div class="libpanel" id="lib-panel" aria-label="Панель библиотеки"></div>
+      </div>
+      <div class="lib-status" id="lib-status" aria-live="polite"></div>
+    </div>
+
+    <div class="lib-cases" data-r>
+      <button class="case" data-case="quote">
+        <span class="lbl">Сценарий первый</span>
+        <h3>Нужна цитата классика</h3>
+        <p>Открыли по поиску — мгновенно нашли — скопировали — пишете дальше. Не нужно вспоминать том и страницу.</p>
+        <span class="go">Показать</span>
+      </button>
+      <button class="case" data-case="fact">
+        <span class="lbl">Сценарий второй</span>
+        <h3>Справка без интернета</h3>
+        <p>Загрузили энциклопедию в папку — и навели справку по любому вопросу. Нужная цифра выделена, скопирована, в тексте.</p>
+        <span class="go">Показать</span>
+      </button>
+      <div class="case case--plain">
+        <span class="lbl">Попробуйте сами</span>
+        <h3>Всё работает по-настоящему</h3>
+        <p>Введите в поиск «Днепрогэс», «электрификация» или «пятилетка». Выделите фразу — и <span class="kbd">Ctrl</span> <span class="kbd">C</span>, затем <span class="kbd">Ctrl</span> <span class="kbd">V</span> в лист слева.</p>
+      </div>
+    </div>
+
+    <ul class="facts facts--cols" data-r>
+      <li><svg viewBox="0 0 8 8"><path id="g-folder"/></svg><span><b>Папки — это вкладки.</b> Подпапки <code>LIBRARY</code> становятся вкладками панели. Файлы — обычные <code>.txt</code> и <code>.md</code>, хоть выгрузка прежних статей.</span></li>
+      <li><svg viewBox="0 0 8 8"><path id="g-magnifier"/></svg><span><b>Поиск по файлу — или сразу по всей вкладке.</b> Отрывки вокруг каждого совпадения; файлы читаются по ходу и кэшируются до конца сеанса.</span></li>
+      <li><svg viewBox="0 0 8 8"><path id="g-book"/></svg><span><b>Чтение с контекстом.</b> Щелчок по находке открывает место с окружением в 5 000 знаков в обе стороны. Стрелки идут по совпадениям, текст выделяется и копируется.</span></li>
+      <li><svg viewBox="0 0 8 8"><path id="g-shield"/></svg><span><b>Энциклопедия не тормозит.</b> Текст живёт в памяти одной строкой и целиком на страницу не вставляется. Оболочка отдаёт папку только на чтение — библиотеку нельзя испортить.</span></li>
+    </ul>
+  </div>
+</section>
+<section class="scene" id="panels">
+  <div class="wrap">
+    <div class="scene-head" data-r>
+      <div class="lbl kick"><b>06</b> Панели</div>
+      <h2>Нужное всегда рядом.</h2>
+      <p class="lede">Два выезжающих щита — «Ещё» и «Архив» — и два плавающих окна: библиотека и планы. Одно стекло, один радиус, одна речь. Ниже — не картинка, а работающая модель окна.</p>
+    </div>
+    <div class="appwin scope" id="appwin" data-r>
+      <div class="rib">
+        <button data-w="more" aria-pressed="false">Ещё</button>
+        <button data-w="arch" aria-pressed="false">Архив</button>
+        <button data-w="src" aria-pressed="false">Библиотека · F3</button>
+        <button data-w="plans" aria-pressed="false">Планы · Shift+F3</button>
+        <i class="grow"></i>
+        <button id="aw-theme" aria-pressed="false" class="tg">Светлая тема</button>
+      </div>
+      <div class="body">
+        <div class="sheetwrap">
+          <div class="paper" id="aw-paper"><div class="pm" id="aw-pm" contenteditable="plaintext-only" spellcheck="false" role="textbox" aria-label="Лист модели окна">Красный уголок. За окном — первый снег, и в цехе никто не спешит домой: сегодня выполнили план.
+
+Попробуйте дописать здесь что-нибудь и откройте «Ещё»: статистика считается по ходу.</div></div>
+        </div>
+        <aside class="drawer" id="aw-drawer" aria-hidden="true">
+          <section><h3>Статистика</h3>
+            <dl class="stats" id="aw-stats">
+              <dt>Знаков с пробелами</dt><dd data-s="chars">0</dd>
+              <dt>Знаков без пробелов</dt><dd data-s="nos">0</dd>
+              <dt>Слов</dt><dd data-s="words">0</dd>
+              <dt>Предложений</dt><dd data-s="sent">0</dd>
+              <dt>Абзацев</dt><dd data-s="par">0</dd>
+              <dt>Страниц (1800 зн.)</dt><dd data-s="pages">0</dd>
+              <dt>Чтение</dt><dd data-s="read">0 мин</dd>
+            </dl>
+          </section>
+          <section><h3>Текст</h3>
+            <div class="row"><span>Кегль</span><span class="step"><button data-aw="fs-">−</button><output id="aw-fs">18 px</output><button data-aw="fs+">+</button></span></div>
+            <div class="row"><span>Интерлиньяж</span><input type="range" id="aw-lh" min="120" max="160" step="5" value="155" aria-label="Интерлиньяж"></div>
+            <div class="row"><button class="tg" data-aw="spell" aria-pressed="true">Орфография</button></div>
+            <div class="row"><button class="tg" data-aw="typo" aria-pressed="true">Типографика</button></div>
+          </section>
+          <section><h3>Оформление</h3>
+            <div class="row"><button class="tg" data-aw="theme" aria-pressed="false">Светлая тема</button></div>
+            <div class="row papers"><button class="tg" data-aw="paper" style="color:var(--ink-2)">Оттенок листов</button><span id="aw-paper-name" class="lbl"></span>
+              <div class="papers-pop" id="aw-pop" hidden></div></div>
+            <div class="row"><button class="tg" data-aw="proverbs" aria-pressed="false">Присказки</button></div>
+            <div class="row"><button class="tg" data-aw="stealth" aria-pressed="false">Скрытно</button></div>
+          </section>
+          <section><h3>Действия</h3>
+            <button class="link" data-aw="note">Восстановление</button>
+            <button class="link" data-aw="note">Управление</button>
+            <button class="link" data-aw="note">Связь</button>
+            <button class="link" data-aw="note">Выход</button>
+          </section>
+        </aside>
+        <aside class="arch-panel" id="aw-arch" aria-hidden="true">
+          <div class="arch-head"><h2>Архив<small id="aw-arch-count"></small></h2><button class="btn btn--solid btn--sm" id="aw-arch-add">Сохранить</button></div>
+          <div class="arch-bar">
+            <label class="arch-search"><svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><circle cx="7" cy="7" r="4.6" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="m10.6 10.6 3.2 3.2" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg><input id="aw-arch-q" type="search" placeholder="Название или тэг" autocomplete="off" spellcheck="false"></label>
+            <button class="chip" id="aw-arch-tag">Все тэги</button>
+            <button class="chip" data-aw="note">Выгрузить архив</button>
+          </div>
+          <div class="arch-list" id="aw-arch-list"></div>
+          <div class="arch-foot">Каждая статья — отдельный зашифрованный файл. Выгрузка — txt или md.</div>
+        </aside>
+        <div class="pop-win" id="aw-src" hidden style="right:24px;top:62px;width:min(440px,calc(100% - 48px));height:min(420px,calc(100% - 90px))"></div>
+        <div class="pop-win" id="aw-plans" hidden style="left:24px;top:62px;width:min(560px,calc(100% - 48px));height:min(540px,calc(100% - 90px))"></div>
+      </div>
+    </div>
+    <p class="win-note">Это модель интерфейса на странице. Настоящее приложение — ниже.</p>
+  </div>
+</section>
+<section class="scene" id="portable">
+  <div class="wrap">
+    <div class="scene-head" data-r>
+      <div class="lbl kick"><b>07</b> Автономность</div>
+      <h2>Одна папка. <span class="u-mark">Куда угодно.</span></h2>
+      <p class="lede">«Пиши» не устанавливается и не разбрасывает файлы по системе. Программа, зашифрованный архив, библиотека, настройки, черновик, планы и словарь — всё лежит в одной папке, в <code>USERDATA</code> рядом с <code>Write.exe</code>. Даже профиль встроенного окна живёт внутри. Унесли папку — унесли всё.</p>
+    </div>
+
+    <div class="port" id="port" data-r data-medium="usb" data-step="0">
+      <div class="port-tabs" role="tablist" aria-label="Способ переноса">
+        <button role="tab" data-m="usb" aria-selected="true"><svg viewBox="0 0 8 8" aria-hidden="true"><path id="g-usb"/></svg>Флешка</button>
+        <button role="tab" data-m="mail" aria-selected="false"><svg viewBox="0 0 8 8" aria-hidden="true"><path id="g-envelope"/></svg>Почта</button>
+        <button role="tab" data-m="cloud" aria-selected="false"><svg viewBox="0 0 8 8" aria-hidden="true"><path id="g-cloud"/></svg>Облако</button>
+        <i class="grow"></i>
+        <button class="replay-b" id="port-replay">Показать снова</button>
+      </div>
+
+      <div class="port-stage">
+        <div class="pc pc--a" id="pc-a">
+          <div class="pc-bar"><i></i><i></i><i></i><span>Рабочий компьютер</span></div>
+          <div class="tree" aria-hidden="true">
+            <div class="tr tr0"><svg viewBox="0 0 8 8"><path id="g-folder2"/></svg>Write<small>≈ 6 МБ + ваши тексты</small></div>
+            <div class="tr tr1"><svg viewBox="0 0 8 8"><path id="g-rocket"/></svg>Write.exe</div>
+            <div class="tr tr1"><svg viewBox="0 0 8 8"><path id="g-database"/></svg>wwwroot</div>
+            <div class="tr tr1 hot"><svg viewBox="0 0 8 8"><path id="g-folder3"/></svg>USERDATA</div>
+            <div class="tr tr2"><svg viewBox="0 0 8 8"><path id="g-lock2"/></svg>ARCHIVE<small>зашифровано</small></div>
+            <div class="tr tr2"><svg viewBox="0 0 8 8"><path id="g-book2"/></svg>LIBRARY<small>ваши источники</small></div>
+            <div class="tr tr2"><svg viewBox="0 0 8 8"><path id="g-file2"/></svg>dictionary.txt</div>
+            <div class="tr tr2"><svg viewBox="0 0 8 8"><path id="g-cog2"/></svg>настройки · черновик · планы</div>
+          </div>
+        </div>
+
+        <div class="lane" aria-hidden="true">
+          <div class="lane-line"><i id="lane-fill"></i></div>
+          <div class="medium" id="medium">
+            <div class="m-ico m-usb"><svg viewBox="0 0 8 8"><path id="g-usb2"/></svg></div>
+            <div class="m-ico m-mail"><svg viewBox="0 0 8 8"><path id="g-envelope2"/></svg></div>
+            <div class="m-ico m-cloud"><svg viewBox="0 0 8 8"><path id="g-cloud2"/></svg></div>
+            <span class="m-lbl" id="m-lbl">Флешка</span>
+          </div>
+          <div class="pkt" id="pkt"><svg viewBox="0 0 8 8"><path id="g-folder4"/></svg><span id="pkt-t">Write/</span></div>
+        </div>
+
+        <div class="pc pc--b" id="pc-b">
+          <div class="pc-bar"><i></i><i></i><i></i><span>Другой компьютер</span></div>
+          <div class="tree" aria-hidden="true">
+            <div class="tr tr0 b"><svg viewBox="0 0 8 8"><path id="g-folder5"/></svg>Write<small>на месте</small></div>
+            <div class="tr tr1 b"><svg viewBox="0 0 8 8"><path id="g-rocket2"/></svg>Write.exe</div>
+            <div class="tr tr1 b"><svg viewBox="0 0 8 8"><path id="g-database2"/></svg>wwwroot</div>
+            <div class="tr tr1 b hot"><svg viewBox="0 0 8 8"><path id="g-folder6"/></svg>USERDATA</div>
+            <div class="tr tr2 b"><svg viewBox="0 0 8 8"><path id="g-lock3"/></svg>ARCHIVE</div>
+            <div class="tr tr2 b"><svg viewBox="0 0 8 8"><path id="g-book3"/></svg>LIBRARY</div>
+            <div class="tr tr2 b"><svg viewBox="0 0 8 8"><path id="g-file3"/></svg>dictionary.txt</div>
+          </div>
+          <div class="run" id="run"><span class="dotl"></span>Write.exe — запущен · пароль, архив и библиотека на месте</div>
+        </div>
+      </div>
+
+      <ol class="port-steps" id="port-steps">
+        <li data-s="1"><b>1</b><span id="ps1">Скопируйте папку Write на флешку.</span></li>
+        <li data-s="2"><b>2</b><span id="ps2">Вставьте флешку в другой компьютер.</span></li>
+        <li data-s="3"><b>3</b><span id="ps3">Запустите Write.exe — всё на месте.</span></li>
+      </ol>
+    </div>
+
+    <ul class="facts facts--cols" data-r>
+      <li><svg viewBox="0 0 8 8"><path id="g-key2"/></svg><span><b>Потеряли флешку — потеряли только шифртекст.</b> Архив зашифрован, а пароль нигде не хранится. Без него это просто байты.</span></li>
+      <li><svg viewBox="0 0 8 8"><path id="g-desktop"/></svg><span><b>Что нужно на чужом компьютере:</b> Windows 10/11 x64, .NET 9 Desktop Runtime и WebView2 Runtime (в Windows 11 он обычно уже есть). Права администратора не нужны, установки нет.</span></li>
+      <li><svg viewBox="0 0 8 8"><path id="g-network"/></svg><span><b>Никакой синхронизации — и никаких сюрпризов.</b> Приложение не выходит в сеть, поэтому какая копия новее, решаете вы. Закончили работу — унесли папку с собой.</span></li>
+    </ul>
+  </div>
+</section>
+<section class="scene" id="details">
+  <div class="wrap">
+    <div class="scene-grid">
+      <div class="scene-head sticky-col" data-r>
+        <div class="lbl kick"><b>08</b> Мелочи</div>
+        <h2>Приятные мелочи. Одна из них — <span class="u-red">индикатор прокрутки</span>.</h2>
+        <p class="lede">Кружок прокрутки в ленте заполняется по ходу чтения — мягким золотым градиентом по часовой стрелке. Но это ещё и <strong>счётчик</strong>, и <strong>кнопка «наверх»</strong>. Две скрытые функции, о которых не догадаешься, пока не наведёшь курсор.</p>
+        <ul class="facts">
+          <li><svg viewBox="0 0 8 8"><path id="g-eye2"/></svg><span><b>Наведите.</b> Всплывают знаки с пробелами и слова — по всему тексту. А если что-то выделено, то по выделенному фрагменту.</span></li>
+          <li><svg viewBox="0 0 8 8"><path id="g-cursor"/></svg><span><b>Щёлкните дважды.</b> Основной лист возвращается в начало — мягко, без рывков.</span></li>
+        </ul>
+      </div>
+      <div data-r style="--d:120ms">
+        <div class="ringdemo" id="ringdemo">
+          <div class="rd-rib">
+            <span class="lbl">Ещё</span><span class="lbl">Архив</span><i class="grow"></i>
+            <div class="ring ring--big" id="rd-ring" tabindex="0" role="img" aria-label="Кружок прокрутки. Наведите — счётчик, двойной щелчок — в начало">
+              <svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="7.5" class="ring__track"/><circle cx="10" cy="10" r="7.5" class="ring__bar" id="rd-bar"/></svg>
+            </div>
+            <span class="lbl">Лист</span>
+          </div>
+          <div class="paper rd-paper" id="rd-paper"><div class="pm" id="rd-pm" contenteditable="plaintext-only" spellcheck="false" role="textbox" aria-label="Длинный текст для проверки кружка" aria-multiline="true"></div></div>
+          <div class="rd-call">
+            <span><b>1</b>Прокрутите лист — кружок заполняется</span>
+            <span><b>2</b>Наведите на кружок — счётчик</span>
+            <span><b>3</b>Выделите фразу — счётчик по выделению</span>
+            <span><b>4</b>Двойной щелчок — в начало</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="mini-cards" data-r>
+      <div class="mc"><svg viewBox="0 0 8 8"><path id="g-clock2"/></svg><h3>Тихие напоминания</h3><p>Часы в ленте — ещё и напоминалка: через N минут или в точный срок. Без звука; в срок откроется окошко с вашим текстом. Не сработавшие за время закрытия покажутся после входа.</p></div>
+      <div class="mc"><svg viewBox="0 0 8 8"><path id="g-hourglass4"/></svg><h3>Двадцать слепков</h3><p>Раз в десять минут, пока вы пишете, снимается версия текста — зашифрованная, как и всё остальное. Откат — «Ещё → Восстановление».</p></div>
+      <div class="mc"><svg viewBox="0 0 8 8"><path id="g-magnifier2"/></svg><h3>Ctrl+F по листу</h3><p>Поле и стрелки внизу по центру, совпадения подсвечиваются. Enter — ближайшее после каретки; стрелки идут по кругу. Панель уходит по Esc или клику мимо.</p></div>
+      <div class="mc"><svg viewBox="0 0 8 8"><path id="g-lightbulb"/></svg><h3>Вставка по-нашему</h3><p>Чужой HTML и Markdown приводятся к вашему листу: ни чужих шрифтов, ни цветов. Ctrl+Shift+V — вообще без оформления.</p></div>
+    </div>
+  </div>
+</section>
+<section class="scene" id="live">
+  <div class="wrap">
+    <div class="scene-head center" data-r>
+      <div class="lbl kick"><b>09</b> Демо</div>
+      <h2>А теперь — <span class="u-red">само приложение</span>.</h2>
+      <p class="lede">Это настоящая сборка интерфейса «Пиши»: тот же код, что в Windows-версии. Данные остаются в вашем браузере и зашифрованы. Файловые функции (архив на диске) в браузере работают через запасное хранилище.</p>
+    </div>
+    <div class="live" id="live-box" data-r>
+      <div class="poster" id="live-poster" style="background-image:url(assets/shot-app.jpg)">
+        <div>
+          <h3>Живое приложение</h3>
+          <p>Загружается около 5 МБ: шрифты и русский словарь. Пароль подставится сам — это демо-профиль.</p>
+          <button class="btn btn--solid" id="live-go">Запустить здесь</button>
+        </div>
+      </div>
+    </div>
+    <div class="live-links" data-r>
+      <a href="demo/?auto" data-demo>Открыть на весь экран</a>
+      <a href="demo/">Войти со своим паролем</a>
+    </div>
+  </div>
+</section>
+<section class="scene" id="numbers">
+  <div class="wrap">
+    <div class="scene-head" data-r>
+      <div class="lbl kick"><b>10</b> Цифры</div>
+      <h2>Цифры.</h2>
+    </div>
+    <div class="nums">
+      <div class="num big" data-r><div class="v"><span data-count="600000">600 000</span></div><div class="t"><b>итераций PBKDF2</b>Столько раз пароль перемалывается, прежде чем стать ключом AES-GCM на 256 бит. Подбор «в лоб» становится дорогим.</div></div>
+      <div class="num" data-r style="--d:80ms"><div class="v"><span data-count="0">0</span></div><div class="t"><b>сетевых соединений</b>Сеть в оболочке закрыта. Текст не покидает компьютер.</div></div>
+      <div class="num" data-r><div class="v"><span data-count="64">64</span></div><div class="t"><b>знака в строке</b>Мера, измеренная по настоящему шрифту. На широком экране — не больше 70.</div></div>
+      <div class="num" data-r style="--d:80ms"><div class="v"><span data-count="20">20</span></div><div class="t"><b>слепков текста</b>Версия снимается раз в 10 минут, пока вы пишете. Откат — «Ещё → Восстановление».</div></div>
+      <div class="num" data-r style="--d:160ms"><div class="v"><span data-count="11">11</span></div><div class="t"><b>оттенков бумаги</b>Тетрадный лист, газета, миллиметровка, ватман, калька, гознак, обёрточная…</div></div>
+      <div class="num" data-r><div class="v"><span data-count="4">4</span></div><div class="t"><b>формата выгрузки</b>TXT, MD, DOCX, PDF. Архив целиком — ZIP из txt или md.</div></div>
+      <div class="num" data-r style="--d:80ms"><div class="v">≈<span data-count="6">6</span><small>МБ</small></div><div class="t"><b>вся программа</b>Портативная папка без установщика: exe, библиотеки, шрифты и словарь.</div></div>
+      <div class="num" data-r style="--d:160ms"><div class="v"><span data-count="1">1</span></div><div class="t"><b>файл настроек у вас в руках</b>Пользовательский словарь — обычный текстовый файл: одно слово в строке.</div></div>
+    </div>
+  </div>
+</section>
+<section class="scene" id="absent">
+  <div class="wrap">
+    <div class="lbl kick" style="justify-content:center" data-r><b>11</b> Чего здесь нет</div>
+    <div class="absent-list" id="absent-list">
+      <div class="it" style="--ud:200ms">Облака.</div>
+      <div class="it" style="--ud:500ms">Регистрации.</div>
+      <div class="it" style="--ud:800ms">Телеметрии.</div>
+      <div class="it" style="--ud:1100ms">Звуков.</div>
+      <div class="it" style="--ud:1400ms">Рекламы.</div>
+    </div>
+    <p class="absent-last" data-r>Только <span class="u-red">рабочий стол</span>.</p>
+  </div>
+</section>
+<section class="scene" id="keys">
+  <div class="wrap">
+    <div class="scene-head" data-r>
+      <div class="lbl kick"><b>12</b> Руки не отрываются</div>
+      <h2>Горячие клавиши. Нажмите любую — <span class="u-mark">они ответят</span>.</h2>
+    </div>
+    <div class="keys" id="keys-grid">
+      <div class="key" data-k="ctrl+f"><div class="kk"><span class="kbd">Ctrl</span><span class="kbd">F</span></div><p><b>Поиск</b>Строка внизу по центру, совпадения подсвечиваются на листе.</p></div>
+      <div class="key" data-k="f1"><div class="kk"><span class="kbd">F1</span></div><p><b>Алая линия</b>Поставить и снять штрих от руки под выделением.</p></div>
+      <div class="key" data-k="f2"><div class="kk"><span class="kbd">F2</span></div><p><b>Снять все</b>Убрать все алые линии одним нажатием.</p></div>
+      <div class="key" data-k="f3"><div class="kk"><span class="kbd">F3</span></div><p><b>Библиотека</b>Панель над папкой LIBRARY: вкладки, мгновенный поиск, чтение в контексте.</p></div>
+      <div class="key" data-k="shift+f3"><div class="kk"><span class="kbd">Shift</span><span class="kbd">F3</span></div><p><b>Планы</b>Сферы жизни, проекты, сроки и просрочка бордовым.</p></div>
+      <div class="key" data-k="f10"><div class="kk"><span class="kbd">F10</span></div><p><b>Запереть</b>Текст исчезает под чёрными полосами. Ещё раз — открыть.</p></div>
+      <div class="key" data-k="ctrl+v"><div class="kk"><span class="kbd">Ctrl</span><span class="kbd">V</span></div><p><b>Вставка по-нашему</b>Чужой HTML и Markdown приводятся к вашему листу.</p></div>
+      <div class="key" data-k="ctrl+shift+v"><div class="kk"><span class="kbd">Ctrl</span><span class="kbd">Shift</span><span class="kbd">V</span></div><p><b>Чистый текст</b>Принудительно без оформления. То же — Ctrl+Shift+M.</p></div>
+    </div>
+  </div>
+</section>
+<section class="scene" id="voice">
+  <div class="wrap">
+    <div class="scene-head center" data-r>
+      <div class="lbl kick"><b>13</b> Характер</div>
+      <h2>Приветственное. И <span class="u-red">шутливое</span>.</h2>
+      <p class="lede">Приветствие по времени суток, под ним — фраза дня недели. Не повторяются, пока не кончится список. Введите что угодно и нажмите Enter — увидите, как приложение открывается: экран входа растворяется, лента опускается, лист собирается из лёгкого расфокуса.</p>
+    </div>
+    <div class="gate-win scope" id="gate-win" data-r>
+      <form class="gate" id="gate-demo" autocomplete="off">
+        <div class="gate-box">
+          <h3 class="gate-hello" id="gate-hello">Доброе утро!</h3>
+          <p class="gate-phrase" id="gate-phrase"></p>
+          <div class="gate-slot">
+            <div class="gate-loader" id="gate-loader"><i></i></div>
+            <div class="gate-field" id="gate-field"><input id="gate-pass" type="password" placeholder="Пароль" autocomplete="off" spellcheck="false" aria-label="Пароль (демо, любой)"></div>
+          </div>
+          <div class="gate-tools"><button type="button" class="tg" id="gate-more" aria-pressed="true">Ещё фраза</button><button type="button" class="tg" id="gate-time" aria-pressed="true">Сейчас</button></div>
+          <p class="gate-note">Пароль настоящий не нужен — это витрина.</p>
+        </div>
+      </form>
+      <div class="mini-app" id="mini-app">
+        <div class="rib"><span>Ж</span><span>К</span><span>М</span><span>П</span><span>Заголовок</span><span>Список</span><span>Архив</span><span>Ещё</span><i class="grow"></i><span id="mini-clock"></span><span>Лист</span></div>
+        <div class="paper"><div class="pm"><h1>Утро</h1><p>Утро нового трудового дня. Лист собрался из лёгкого расфокуса, а каретка дышит, как живая<span class="caret"></span></p></div></div>
+      </div>
+      <button class="btn btn--sm replay" id="gate-replay" hidden>Заново</button>
+    </div>
+  </div>
+</section>
+<section class="scene" id="get">
+  <div class="wrap">
+    <div class="lbl kick" style="justify-content:center" data-r><b>14</b> Забрать</div>
+    <h2 class="get-title" data-r>Пиши<span style="color:var(--scarlet)">.</span></h2>
+    <div class="get-cards">
+      <div class="card" data-r>
+        <h3>Для Windows</h3>
+        <p>Портативная папка: распаковали — запустили <b style="color:var(--ink-hi);font-weight:600">Write.exe</b>. Профиль и зашифрованный архив лежат рядом, в USERDATA.</p>
+        <ul>
+          <li><span>Система</span><b>Windows 10 / 11, x64</b></li>
+          <li><span>Среда</span><b>.NET 9 Desktop Runtime</b></li>
+          <li><span>Движок окна</span><b>WebView2 Runtime<br><small style="font-weight:400;color:var(--ink-3)">в Windows 11 обычно уже есть</small></b></li>
+          <li><span>Размер</span><b>≈ 6 МБ</b></li>
+        </ul>
+        <div class="acts"><a class="btn btn--solid" href="#get" data-release>Скачать с GitHub</a><a class="btn" href="#get" data-releases>Все версии</a></div>
+      </div>
+      <div class="card" data-r style="--d:120ms">
+        <h3>В браузере</h3>
+        <p>Демо — тот же интерфейс, что в приложении. Работает на любой системе с современным браузером. Ничего не отправляется на сервер.</p>
+        <ul>
+          <li><span>Хранилище</span><b>IndexedDB вашего браузера</b></li>
+          <li><span>Шифрование</span><b>PBKDF2 → AES-GCM</b></li>
+          <li><span>Загрузка</span><b>≈ 5 МБ, один раз</b></li>
+          <li><span>Лучше всего</span><b>Chrome, Edge, Firefox · клавиатура</b></li>
+        </ul>
+        <div class="acts"><a class="btn btn--solid" href="demo/?auto" data-demo>Открыть демо</a><a class="btn" href="demo/">Со своим паролем</a></div>
+      </div>
+    </div>
+    <div class="faq" data-r>
+      <h3>Коротко о важном</h3>
+      <div class="qa" aria-expanded="false"><button><span>Я забыл пароль. Что делать?</span><i></i></button><div class="a"><div><p>Восстановить нельзя — ключ нигде не хранится, и это не недочёт, а смысл. Запишите пароль или сфотографируйте. Именно так приложение и предупреждает на экране входа.</p></div></div></div>
+      <div class="qa" aria-expanded="false"><button><span>Где лежат мои тексты?</span><i></i></button><div class="a"><div><p>Всё — в папке <b>USERDATA</b> рядом с Write.exe: зашифрованный архив (ARCHIVE), ваша библиотека (LIBRARY), настройки, черновик, планы и открытый словарь <b>dictionary.txt</b>, который можно править руками. Ничего не разбросано по системе.</p></div></div></div>
+      <div class="qa" aria-expanded="false"><button><span>Можно ли носить на флешке и пересылать?</span><i></i></button><div class="a"><div><p>Да, это главная идея: приложение — одна папка. Скопируйте её на флешку, отправьте архивом по почте или выложите в облако — на другом компьютере запустите Write.exe, и всё будет на месте. Нужны только Windows 10/11, .NET 9 и WebView2 Runtime.</p></div></div></div>
+      <div class="qa" aria-expanded="false"><button><span>Нужен ли интернет?</span><i></i></button><div class="a"><div><p>Нет. Сеть в оболочке приложения закрыта, шрифты и русский словарь лежат внутри. Приложение ничего не отправляет и ничего не скачивает.</p></div></div></div>
+      <div class="qa" aria-expanded="false"><button><span>Что можно выгрузить?</span><i></i></button><div class="a"><div><p>Текущий текст — в TXT, MD, DOCX и PDF. Архив целиком — ZIP из отдельных txt или md, без оформления.</p></div></div></div>
+      <div class="qa" aria-expanded="false"><button><span>А macOS и Linux?</span><i></i></button><div class="a"><div><p>Сейчас приложение собрано для Windows. Демо в браузере показывает тот же интерфейс на любой системе.</p></div></div></div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div>
+      <div class="big"><svg viewBox="-0.5 -0.5 9 9" aria-hidden="true"><path d="M4,7L4,3C1,3,1,0,4,0L7,0L7,7M6,7L6,1L5,1L5,7"/></svg>Пиши</div>
+      <p>Рабочая тетрадь для исследователей, мыслителей, писателей и эстетов.</p>
+      <p class="author">Приложение сделал один человек — для себя и на совесть. Хотите помочь или поучаствовать в работе автора — пишите в Telegram.</p>
+      <div class="links" style="margin-top:22px">
+        <a href="https://t.me/VNVAX" target="_blank" rel="noopener">Telegram · @VNVAX</a>
+        <a href="#get" data-release>Скачать</a>
+        <a href="#get" data-repo>GitHub</a>
+        <a href="demo/?auto" data-demo>Демо</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<div id="tip" class="tip" hidden></div>
+
+<script src="assets/config.js"></script>
+<script src="assets/glyphs.js"></script>
+<script src="assets/greetings.js"></script>
+<script src="assets/site.js"></script>
+</body>
+</html>

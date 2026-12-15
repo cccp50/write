@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Пиши — демо в браузере</title>
+<script>try{var t=localStorage.getItem('write.theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;if(window.chrome&&chrome.webview)chrome.webview.postMessage({type:'theme',value:document.documentElement.dataset.theme==='light'?'light':'dark'})}catch(e){}</script>
+<script>
+window.close=function(){
+  if(window.parent!==window){window.parent.postMessage('write-demo-exit','*');return;}
+  location.href='../';
+};
+if(window.parent!==window){
+  document.addEventListener('click',function(e){
+    var a=e.target.closest&&e.target.closest('.dh-back');
+    if(a){e.preventDefault();window.parent.postMessage('write-demo-exit','*');}
+  },true);
+}
+if(new URLSearchParams(location.search).has('auto')){
+  var fill=function(n){var p=document.querySelector('#gate-pass');if(p){p.value='демо';p.focus();}else if(n<100)setTimeout(function(){fill(n+1);},60);};
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){fill(0);});else fill(0);
+}
+</script>
+<link rel="icon" type="image/png" href="./favicon.png">
+<link rel="stylesheet" href="./fonts.css">
+  <script type="module" crossorigin src="./assets/index-Z9dox3Xe.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-CpnuTZkj.css">
+</head>
+<body>
+
+<div id="demo-hint">
+  <a href="../" class="dh-back">← К сайту</a>
+  <span class="dh-txt">Демо в браузере · придумайте любой пароль · текст шифруется и остаётся только в этом браузере</span>
+</div>
+<style>
+#demo-hint{position:fixed;left:0;right:0;bottom:22px;z-index:210;display:flex;gap:22px;justify-content:center;align-items:baseline;flex-wrap:wrap;padding:0 16px;font:500 11px/1.5 'Golos Text','Segoe UI',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#5d5850;transition:opacity 420ms cubic-bezier(.19,1,.22,1);pointer-events:none;text-align:center}
+#demo-hint a{pointer-events:all;color:#b7b0a4;text-decoration:none;cursor:pointer;transition:color 140ms linear}
+#demo-hint a:hover{color:#f3eee3}
+#demo-hint .dh-txt{max-width:620px}
+body.dh-off #demo-hint{opacity:0;pointer-events:none}
+:root[data-theme='light'] #demo-hint{color:#9d9585}
+:root[data-theme='light'] #demo-hint a{color:#544d40}
+</style>
+<script>
+(function(){var h=document.getElementById('demo-hint');var t=setInterval(function(){if(!document.getElementById('gate')){document.body.classList.add('dh-off');clearInterval(t);setTimeout(function(){h&&h.remove()},700)}},250)})();
+</script>
+
+
+<form id="gate" autocomplete="off">
+  <div class="gate__box">
+    <h1 id="gate-hello" class="gate__hello"></h1>
+    <p id="gate-phrase" class="gate__phrase"></p>
+    <div class="gate__slot">
+      <div id="gate-loader" class="gate__loader" aria-label="Загрузка" hidden><i></i></div>
+      <div id="gate-field" class="gate__field">
+        <input id="gate-pass" type="password" spellcheck="false" autocomplete="off" aria-label="Пароль">
+      </div>
+    </div>
+    <p id="gate-note" class="gate__note"></p>
+  </div>
+</form>
+
+<div id="app">
+
+  <header id="ribbon" role="toolbar" aria-label="Лента">
+    <button class="ico" data-cmd="undo" aria-label="Отменить">
+      <svg viewBox="0 0 16 16" width="16" height="16"><path d="M10 3.5 5.5 8 10 12.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+    <button class="ico" data-cmd="redo" aria-label="Вернуть">
+      <svg viewBox="0 0 16 16" width="16" height="16"><path d="M6 3.5 10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+    <i class="sep"></i>
+    <button class="ltr ltr--b" data-cmd="bold" aria-pressed="false">Ж</button>
+    <button class="ltr ltr--i" data-cmd="italic" aria-pressed="false">К</button>
+    <button class="ltr ltr--m" data-cmd="highlight" aria-pressed="false">М</button>
+    <i class="sep"></i>
+    <button class="ltr ltr--p" data-cmd="accent" aria-pressed="false">П</button>
+    <i class="sep"></i>
+    <div id="ring" class="ring" aria-label="Прокрутка. Двойной щелчок — в начало листа">
+      <svg viewBox="0 0 20 20" width="18" height="18">
+        <defs><linearGradient id="ring-grad" x1="0" y1="0" x2="1" y2="1"><stop offset="0"/><stop offset="1"/></linearGradient></defs>
+        <circle cx="10" cy="10" r="7.5" class="ring__track"/>
+        <g class="ring__swirl" aria-hidden="true">
+          <circle cx="10" cy="10" r="7.5" class="ring__arc a1"/>
+          <circle cx="10" cy="10" r="5.1" class="ring__arc a2"/>
+        </g>
+        <circle cx="10" cy="10" r="7.5" class="ring__bar" id="ring-bar"/>
+      </svg>
+    </div>
+    <button data-cmd="heading" aria-pressed="false">Заголовок</button>
+    <button data-cmd="list" aria-pressed="false">Список</button>
+    <i class="sep"></i>
+    <button data-cmd="bookmark" aria-pressed="false">Закладка</button>
+    <i class="sep"></i>
+    <button data-cmd="archive" id="btn-archive">Архив</button>
+    <button data-cmd="export">Выгрузить</button>
+    <i class="sep"></i>
+    <button data-cmd="more" id="btn-more" aria-pressed="false">Ещё</button>
+    <i class="grow"></i>
+    <div id="clock" class="clock" role="button" aria-label="Часы. Нажмите, чтобы поставить напоминание"><span id="clock-date"></span><span id="clock-time"></span></div>
+    <i class="sep"></i>
+    <button data-cmd="aux" id="btn-aux" aria-pressed="false" aria-label="Второй лист">ЛИСТ</button>
+  </header>
+
+  <main id="desk">
+    <section class="sheet" id="sheet-main" aria-label="Текст">
+      <div class="paper" id="paper-main">
+        <div class="host" id="host-main"></div>
+        <svg class="marks" id="marks" aria-hidden="true"></svg>
+        <div class="caret" id="caret"><i></i></div>
+        <div class="bars"></div>
+      </div>
+    </section>
+    <section class="sheet" id="sheet-aux" aria-label="Второй лист">
+      <div class="paper" id="paper-aux">
+        <div class="host" id="host-aux"></div>
+        <div class="caret" id="caret-aux"><i></i></div>
+        <div class="bars"></div>
+      </div>
+    </section>
+  </main>
+
+  <div id="scrim"></div>
+
+  <aside id="drawer" aria-hidden="true">
+    <section>
+      <h3>Статистика</h3>
+      <dl class="stats" id="stats">
+        <dt>Знаков с пробелами</dt><dd data-s="chars">0</dd>
+        <dt>Знаков без пробелов</dt><dd data-s="charsNoSpace">0</dd>
+        <dt>Слов</dt><dd data-s="words">0</dd>
+        <dt>Уникальных слов</dt><dd data-s="unique">0</dd>
+        <dt>Предложений</dt><dd data-s="sentences">0</dd>
+        <dt>Абзацев</dt><dd data-s="paragraphs">0</dd>
+        <dt>Заголовков</dt><dd data-s="headings">0</dd>
+        <dt>Страниц (1800 зн.)</dt><dd data-s="pages">0</dd>
+        <dt>Чтение</dt><dd data-s="reading">0 мин</dd>
+      </dl>
+    </section>
+    <section>
+      <h3>Текст</h3>
+      <div class="row"><span>Кегль</span>
+        <span class="step"><button data-act="fs-" aria-label="Меньше">−</button><output id="out-fs">18 px</output><button data-act="fs+" aria-label="Больше">+</button></span>
+      </div>
+      <div class="row"><span>Интерлиньяж</span>
+        <span class="slide"><input id="rng-lh" type="range" min="120" max="160" step="5" value="155" aria-label="Интерлиньяж"></span>
+      </div>
+      <div class="row"><button class="tg" data-act="spell" aria-pressed="true">Орфография</button></div>
+      <div class="row"><button class="tg" data-act="typo" aria-pressed="true">Типографика</button></div>
+      <div class="row"><span>Ошибки</span>
+        <span class="slide"><input id="rng-spell" type="range" min="0" max="100" step="5" value="60" aria-label="Насыщенность подсветки ошибок"></span>
+      </div>
+    </section>
+    <section>
+      <h3>Оформление</h3>
+      <div class="row"><button class="tg" data-act="theme" aria-pressed="false">Светлая тема</button></div>
+      <div class="row"><button class="tg" data-act="full" aria-pressed="true">Полноэкранный</button></div>
+      <div class="row"><button class="tg" data-act="paper">Оттенок листов</button></div>
+      <div class="row"><button class="tg" data-act="proverbs" aria-pressed="false">Присказки</button></div>
+      <div class="row"><button class="tg" data-act="stealth" aria-pressed="false">Скрытно</button>
+        <button id="btn-stealth" class="chip" data-act="stealth-time" aria-pressed="false">5 минут</button>
+      </div>
+      <div class="row"><button class="tg" data-act="savefx" aria-pressed="false">Индикация сохранения</button></div>
+    </section>
+    <section>
+      <h3>Действия</h3>
+      <button class="link" data-act="versions">Восстановление</button>
+      <button class="link" data-act="help">Управление</button>
+      <button class="link" data-act="author">Связь</button>
+      <button class="link" data-act="exit">Выход</button>
+    </section>
+  </aside>
+
+  <aside id="archive-panel" aria-hidden="true" aria-label="Архив">
+    <div class="arch-head">
+      <div class="arch-title"><h2>Архив</h2><span id="arch-count" class="arch-count"></span></div>
+      <div class="arch-actions">
+        <button class="btn btn--solid" data-act="arch-add">Сохранить</button>
+      </div>
+    </div>
+    <div class="arch-bar">
+      <label class="arch-search">
+        <svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><circle cx="7" cy="7" r="4.6" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="m10.6 10.6 3.2 3.2" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
+        <input id="arch-search" type="search" placeholder="Название или тэг" aria-label="Поиск по архиву" autocomplete="off" spellcheck="false">
+      </label>
+      <button id="arch-tag" class="chip" data-act="arch-tag">Все тэги</button>
+      <button class="chip" data-act="arch-export">Выгрузить архив</button>
+    </div>
+    <div id="arch-list" class="arch-list"></div>
+    <div class="arch-foot"><span id="arch-status"></span></div>
+  </aside>
+
+  <div id="veil" hidden></div>
+  <div id="pop" class="pop" hidden></div>
+  <div id="spellmenu" class="spell-menu" hidden></div>
+  <div id="tip" class="tip" hidden></div>
+
+  <aside id="source-panel" hidden>
+    <div class="src-bar">
+      <button id="src-back" aria-label="Назад" hidden>←</button>
+      <div class="src-field">
+        <input id="src-find" type="text" placeholder="Найти в источнике…" aria-label="Поиск в источнике" autocomplete="off" spellcheck="false">
+        <div id="src-scope" class="seg" hidden>
+          <button data-s="file" aria-pressed="true" title="Поиск по файлу" aria-label="Поиск по файлу">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" width="16" height="16"><path d="M3.5 1.5h4.7l4.3 4.3v8.7h-9z" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/><path d="M8.2 1.5v4.3h4.3" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg>
+          </button>
+          <button data-s="tab" aria-pressed="false" title="Поиск по папке" aria-label="Поиск по папке">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" width="16" height="16"><path d="M2 13V3h4.4l1.6 2h6v8z" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+        </div>
+      </div>
+      <output id="src-count"></output>
+      <button id="src-prev" aria-label="Предыдущее совпадение" hidden>↑</button>
+      <button id="src-next" aria-label="Следующее совпадение" hidden>↓</button>
+    </div>
+    <div id="src-tabs" class="src-tabs" hidden></div>
+    <div id="src-files" class="src-files" hidden></div>
+    <div id="src-list" class="src-list"></div>
+    <div id="src-grip" aria-label="Изменить размер панели"></div>
+  </aside>
+
+  <aside id="plans-panel" hidden aria-label="Планирование и контроль исполнения">
+    <div class="plans-bar">
+      <div class="plans-title">Планирование и контроль исполнения</div>
+      <span id="plans-count"></span>
+    </div>
+    <div id="plans-body" class="plans-body"></div>
+    <div id="plans-grip" aria-label="Изменить размер панели"></div>
+  </aside>
+
+  <aside id="toc-panel" hidden aria-label="Оглавление">
+    <div class="toc-bar">
+      <div class="toc-title">Оглавление</div>
+      <span id="toc-count"></span>
+    </div>
+    <div id="toc-body" class="toc-body"></div>
+    <div id="toc-grip" aria-label="Изменить размер панели"></div>
+  </aside>
+
+  <div id="finder" class="finder" hidden>
+    <input id="find-input" type="text" placeholder="Поиск" aria-label="Поиск по тексту" autocomplete="off" spellcheck="false">
+    <output id="find-count"></output>
+    <button id="find-prev" aria-label="Предыдущее совпадение">
+      <svg viewBox="0 0 16 16" width="15" height="15"><path d="M4 10 8 6l4 4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+    <button id="find-next" aria-label="Следующее совпадение">
+      <svg viewBox="0 0 16 16" width="15" height="15"><path d="M4 6 8 10l4-4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+  </div>
+
+  <div id="modal" hidden>
+    <div class="modal__box" role="dialog" aria-modal="true"></div>
+  </div>
+</div>
+
+<div id="lock" aria-hidden="true"><i class="lock-strip" id="lock-main"></i><i class="lock-strip" id="lock-aux"></i></div>
+<div id="toast" role="status" aria-live="polite"></div>
+
+</body>
+</html>
