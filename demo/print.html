@@ -9,7 +9,7 @@
 @page { size: A4; }
 html, body { margin: 0; background: #fff; color: #000; }
 body {
-  font: 460 11.5pt/1.6 'Literata', Georgia, serif;
+  font: 510 11.5pt/1.6 'Literata', Georgia, serif;
   font-optical-sizing: auto; font-variant-numeric: oldstyle-nums; font-kerning: normal;
   hyphens: manual; text-align: left; orphans: 2; widows: 2;
 }
@@ -40,12 +40,13 @@ hr::after { content: '* * *'; letter-spacing: .5em; color: #555; }
   const wv = window.chrome?.webview;
   if (!wv) return;
   wv.addEventListener('message', async (e) => {
-    const html = typeof e.data === 'string' ? e.data : e.data?.html;
-    document.getElementById('text').innerHTML = html;
+    const data = typeof e.data === 'string' ? { html: e.data } : e.data ?? {};
+    document.body.style.fontWeight = data.weight ?? 510;
+    document.getElementById('text').innerHTML = data.html ?? '';
     try {
       await Promise.all([
-        document.fonts.load('460 11.5pt Literata'),
-        document.fonts.load('italic 460 11.5pt Literata'),
+        document.fonts.load(`${document.body.style.fontWeight} 11.5pt Literata`),
+        document.fonts.load(`italic ${document.body.style.fontWeight} 11.5pt Literata`),
         document.fonts.load('700 11.5pt Literata'),
         document.fonts.load('400 24pt "Yeseva One"'),
       ]);

@@ -108,7 +108,7 @@ try{var t=localStorage.getItem('write.site.theme');if(t==='light'||t==='dark')do
     <div class="scene-head" data-r>
       <div class="lbl kick"><b>02</b> Набор</div>
       <h2>Типографика, которая работает <span class="u-mark">пока вы печатаете</span>.</h2>
-      <p class="lede">Ёлочки, тире, многоточие, неразрывные пробелы после коротких слов — на лету, без команд. Literata 18 пикселей, интерлиньяж 155&nbsp;%, строка около 64 знаков — длина измеряется по настоящему шрифту. Попробуйте ниже.</p>
+      <p class="lede">Ёлочки, тире, многоточие, неразрывные пробелы после коротких слов — на лету, без команд. Literata 18 пикселей, насыщенность 510 (ползунок в «Ещё» от 450 до 550), интерлиньяж 155&nbsp;%, строка около 64 знаков — длина измеряется по настоящему шрифту. Попробуйте ниже.</p>
     </div>
     <div class="deskbox" style="margin-top:clamp(40px,6vh,70px)" data-r>
       <div class="paper type-paper" id="type-paper">
@@ -132,7 +132,7 @@ try{var t=localStorage.getItem('write.site.theme');if(t==='light'||t==='dark')do
       <p class="hint">Наберите <kbd>"</kbd> — получите «», <kbd>--</kbd> — тире, <kbd>...</kbd> — многоточие. Золотые точки в режиме «неразрывные» — места, где строка не оборвётся.</p>
     </div>
     <div class="specline" data-r>
-      <span>Literata · 460</span><span>строка ≈ 64 знака (до 70)</span><span>только целые слова, без переносов</span><span>тире и ёлочки при наборе</span><span>слепок текста каждые 10 минут</span>
+      <span>Literata · 510 (450–550)</span><span>строка ≈ 64 знака (до 70)</span><span>только целые слова, без переносов</span><span>тире и ёлочки при наборе</span><span>слепок текста каждые 10 минут</span>
     </div>
   </div>
 </section>
@@ -351,7 +351,7 @@ try{var t=localStorage.getItem('write.site.theme');if(t==='light'||t==='dark')do
     <div class="scene-head" data-r>
       <div class="lbl kick"><b>07</b> Автономность</div>
       <h2>Одна папка. <span class="u-mark">Куда угодно.</span></h2>
-      <p class="lede">«Пиши» не устанавливается и не разбрасывает файлы по системе. Программа, зашифрованный архив, библиотека, настройки, черновик, планы и словарь — всё лежит в одной папке, в <code>USERDATA</code> рядом с <code>Write.exe</code>. Даже профиль встроенного окна живёт внутри. Унесли папку — унесли всё.</p>
+      <p class="lede">«Пиши» не устанавливается и не разбрасывает файлы по системе. Программа, зашифрованный архив, библиотека, настройки, черновик, планы и словарь — всё лежит в одной папке, в <code>USERDATA</code> рядом с <code>Write.exe</code>. Даже профиль встроенного окна живёт внутри. Со временем кэш окна разрастается до 40 МБ и больше; «Выход» со снятым зачёркиванием у скобочки «(с очисткой кэша)» убирает только кэш — папка снова весит около 6 МБ, а архив для почты — около 2 МБ. Унесли папку — унесли всё.</p>
     </div>
 
     <div class="port" id="port" data-r data-medium="usb" data-step="0">
@@ -367,7 +367,7 @@ try{var t=localStorage.getItem('write.site.theme');if(t==='light'||t==='dark')do
         <div class="pc pc--a" id="pc-a">
           <div class="pc-bar"><i></i><i></i><i></i><span>Рабочий компьютер</span></div>
           <div class="tree" aria-hidden="true">
-            <div class="tr tr0"><svg viewBox="0 0 8 8"><path id="g-folder2"/></svg>Write<small>≈ 40+ МБ</small></div>
+            <div class="tr tr0"><svg viewBox="0 0 8 8"><path id="g-folder2"/></svg>Write<small>≈ 6 МБ после очистки кэша</small></div>
             <div class="tr tr1"><svg viewBox="0 0 8 8"><path id="g-rocket"/></svg>Write.exe</div>
             <div class="tr tr1"><svg viewBox="0 0 8 8"><path id="g-database"/></svg>wwwroot</div>
             <div class="tr tr1 hot"><svg viewBox="0 0 8 8"><path id="g-folder3"/></svg>USERDATA</div>
@@ -493,7 +493,7 @@ try{var t=localStorage.getItem('write.site.theme');if(t==='light'||t==='dark')do
       <div class="num" data-r style="--d:80ms"><div class="v"><span data-count="20">20</span></div><div class="t"><b>слепков текста</b>Версия снимается раз в 10 минут, пока вы пишете. Откат — «Ещё → Восстановление».</div></div>
       <div class="num" data-r style="--d:160ms"><div class="v"><span data-count="11">11</span></div><div class="t"><b>оттенков бумаги</b>Тетрадный лист, газета, миллиметровка, ватман, калька, гознак, обёрточная…</div></div>
       <div class="num" data-r><div class="v"><span data-count="4">4</span></div><div class="t"><b>формата выгрузки</b>TXT, MD, DOCX, PDF. Архив целиком — ZIP из txt или md.</div></div>
-      <div class="num" data-r style="--d:80ms"><div class="v">≈<span data-count="6">6</span><small>МБ</small></div><div class="t"><b>вся программа</b>Портативная папка без установщика: exe, библиотеки, шрифты и словарь.</div></div>
+      <div class="num" data-r style="--d:80ms"><div class="v">≈<span data-count="6">6</span><small>МБ</small></div><div class="t"><b>вся программа</b>Папка после выхода с очисткой кэша: exe, библиотеки, шрифты и словарь. Зазипованный архив для пересылки — около 2 МБ.</div></div>
       <div class="num" data-r style="--d:160ms"><div class="v"><span data-count="1">1</span></div><div class="t"><b>файл настроек у вас в руках</b>Пользовательский словарь — обычный текстовый файл: одно слово в строке.</div></div>
     </div>
   </div>
@@ -569,7 +569,7 @@ try{var t=localStorage.getItem('write.site.theme');if(t==='light'||t==='dark')do
           <li><span>Система</span><b>Windows 10 / 11, x64</b></li>
           <li><span>Среда</span><b>.NET 9 Desktop Runtime</b></li>
           <li><span>Движок окна</span><b>WebView2 Runtime<br><small style="font-weight:400;color:var(--ink-3)">в Windows 11 обычно уже есть</small></b></li>
-          <li><span>Размер</span><b>≈ 2 МБ</b></li>
+          <li><span>Размер</span><b>≈ 6 МБ папка · ≈ 2 МБ архив<br><small style="font-weight:400;color:var(--ink-3)">после «Выхода» с очисткой кэша</small></b></li>
         </ul>
         <div class="acts"><a class="btn btn--solid" href="#get" data-release>Скачать с GitHub</a><a class="btn" href="#get" data-releases>Все версии</a></div>
       </div>
@@ -590,6 +590,7 @@ try{var t=localStorage.getItem('write.site.theme');if(t==='light'||t==='dark')do
       <div class="qa" aria-expanded="false"><button><span>Я забыл пароль. Что делать?</span><i></i></button><div class="a"><div><p>Восстановить нельзя — ключ нигде не хранится, и это не недочёт, а смысл. Запишите пароль или сфотографируйте. Именно так приложение и предупреждает на экране входа.</p></div></div></div>
       <div class="qa" aria-expanded="false"><button><span>Где лежат мои тексты?</span><i></i></button><div class="a"><div><p>Всё — в папке <b>USERDATA</b> рядом с Write.exe: зашифрованный архив (ARCHIVE), ваша библиотека (LIBRARY), настройки, черновик, планы и открытый словарь <b>dictionary.txt</b>, который можно править руками. Ничего не разбросано по системе.</p></div></div></div>
       <div class="qa" aria-expanded="false"><button><span>Можно ли носить на флешке и пересылать?</span><i></i></button><div class="a"><div><p>Да, это главная идея: приложение — одна папка. Скопируйте её на флешку, отправьте архивом по почте или выложите в облако — на другом компьютере запустите Write.exe, и всё будет на месте. Нужны только Windows 10/11, .NET 9 и WebView2 Runtime.</p></div></div></div>
+      <div class="qa" aria-expanded="false"><button><span>Папка разрослась до 40 МБ. Что делать?</span><i></i></button><div class="a"><div><p>В «Ещё → Действия» снимите зачёркивание со скобочки «(с очисткой кэша)» и нажмите «Выход». Приложение удалит только кэш встроенного движка, не тронув тексты и архив: папка снова весит около 6 МБ, а zip для пересылки — около 2 МБ. Рабочий профиль при следующем запуске создастся сам.</p></div></div></div>
       <div class="qa" aria-expanded="false"><button><span>Нужен ли интернет?</span><i></i></button><div class="a"><div><p>Нет. Сеть в оболочке приложения закрыта, шрифты и русский словарь лежат внутри. Приложение ничего не отправляет и ничего не скачивает.</p></div></div></div>
       <div class="qa" aria-expanded="false"><button><span>Что можно выгрузить?</span><i></i></button><div class="a"><div><p>Текущий текст — в TXT, MD, DOCX и PDF. Архив целиком — ZIP из отдельных txt или md, без оформления.</p></div></div></div>
       <div class="qa" aria-expanded="false"><button><span>А macOS и Linux?</span><i></i></button><div class="a"><div><p>Сейчас приложение собрано для Windows. Демо в браузере показывает тот же интерфейс на любой системе.</p></div></div></div>

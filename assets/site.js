@@ -418,7 +418,7 @@ function emPerChar(px) {
   const k = Math.max(8, Math.round(px * 4) / 4);
   if (emCache.has(k)) return emCache.get(k);
   const c = (emPerChar.ctx ||= document.createElement('canvas').getContext('2d'));
-  c.font = `460 ${k}px Literata, Georgia, serif`;
+  c.font = `510 ${k}px Literata, Georgia, serif`;
   let v = c.measureText(SAMPLE).width / [...SAMPLE].length / k;
   if (!(v > 0.2 && v < 1)) v = 0.55;
   emCache.set(k, v);
@@ -439,7 +439,7 @@ function emPerChar(px) {
     meas.style.maxWidth = (em * 64).toFixed(2) + 'em';
     $('#t-lh').style.setProperty('--fill', ((state.lh - 120) / 40 * 100) + '%');
   }
-  document.fonts.load('460 18px Literata', SAMPLE).then(() => { emCache.clear(); apply(); }).catch(() => {});
+  document.fonts.load('510 18px Literata', SAMPLE).then(() => { emCache.clear(); apply(); }).catch(() => {});
   apply();
   const tog = (id, key, after) => $(id).addEventListener('click', (e) => {
     state[key] = !state[key];
